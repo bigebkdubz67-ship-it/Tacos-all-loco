@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Tacos all loco</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 0; padding: 0;
+    background: #fff8f0;
+    color: #333;
+  }
+  header {
+    background: #d35400;
+    color: white;
+    padding: 20px 10px;
+    text-align: center;
+  }
+  h1 {
+    margin: 0;
+    font-family: 'Courier New', Courier, monospace;
+  }
+  nav {
+    background: #f39c12;
+    padding: 10px;
+    text-align: center;
+  }
+  nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 12px;
+    font-weight: bold;
+  }
+  nav a:hover {
+    text-decoration: underline;
+  }
+  #menu {
+    padding: 20px;
+    max-width: 800px;
+    margin: auto;
+  }
+  section {
+    margin-bottom: 40px;
+  }
+  h2 {
+    border-bottom: 2px solid #d35400;
+    padding-bottom: 8px;
+  }
+  ul {
+    list-style-type: none;
+    padding-left: 0;
+  }
+  li {
+    padding: 8px 0;
+  }
+  #ageConfirmModal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom:0;
+    background: rgba(0,0,0,0.8);
+    justify-content: center;
+    align-items: center;
+  }
+  #ageConfirmModal div {
+    background: white;
+    padding: 20px 30px;
+    border-radius: 8px;
+    text-align: center;
+  }
+  #ageConfirmModal button {
+    margin: 10px;
+    padding: 10px 20px;
+    background: #d35400;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 1em;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Tacos all loco</h1>
+  <p>The Best Tacos in Town!</p>
+</header>
+
+<nav>
+  <a href="#tacos">Tacos</a>
+  <a href="#drinks">Drinks</a>
+</nav>
+
+<main id="menu">
+  <section id="tacos">
+    <h2>Our Tacos</h2>
+    <ul>
+      <li>Chicken Taco</li>
+      <li>Beef Taco</li>
+      <li>Veggie Taco</li>
+    </ul>
+  </section>
+
+  <section id="drinks">
+    <h2>Drinks</h2>
+    <h3>Non-Alcoholic</h3>
+    <ul>
+      <li>Soda</li>
+      <li>Lemonade</li>
+      <li>Water</li>
+    </ul>
+    <h3>Alcoholic (21+)</h3>
+    <button id="btnCheckAge">View Alcoholic Drinks</button>
+    <ul id="alcoholicList" style="display:none;">
+      <li>Margarita</li>
+      <li>Beer</li>
+      <li>Tequila Shot</li>
+    </ul>
+  </section>
+</main>
+
+<div id="ageConfirmModal">
+  <div>
+    <p>Are you 21 or older?</p>
+    <button id="yesAge">Yes</button>
+    <button id="noAge">No</button>
+  </div>
+</div>
+
+<script>
+  const btnCheckAge = document.getElementById('btnCheckAge');
+  const modal = document.getElementById('ageConfirmModal');
+  const yesBtn = document.getElementById('yesAge');
+  const noBtn = document.getElementById('noAge');
+  const alcoholicList = document.getElementById('alcoholicList');
+
+  btnCheckAge.addEventListener('click', () => {
+    modal.style.display = 'flex';
+  });
+
+  yesBtn.addEventListener('click', () => {
+    modal.style.display = 'none';
+    alcoholicList.style.display = 'block';
+  });
+
+  noBtn.addEventListener('click', () => {
+    modal.style.display = 'none';
+    alert('Sorry, you must be 21 or older to view alcoholic drinks.');
+  });
+</script>
+
+</body>
+</html>
